@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortana的个人网站</title>
+    <style>
+        /* 基础样式：统一页面风格 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Arial", "微软雅黑", sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 导航栏样式 */
+        nav {
+            background-color: #2c3e50;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .nav-account {
+            color: #fff;
+            font-size: 14px;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-account i {
+            color: #fb7299; /* B站粉色图标色 */
+        }
+        .nav-account a {
+            color: #fff;
+            text-decoration: underline;
+            transition: color 0.3s;
+        }
+        .nav-account a:hover {
+            color: #fb7299; /*  hover时变为B站粉色，增强交互 */
+        }
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 16px;
+        }
+        .nav-links a:hover {
+            color: #3498db;
+        }
+        /* 头像样式（顶部中间，已放大） */
+        .nav-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            margin-bottom: 10px;
+        }
+        /* 首页英雄区样式 */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            margin-top: -140px; /* 适配B站账号区域高度 */
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* 板块通用样式 */
+        section {
+            padding: 80px 0;
+        }
+        section h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #2c3e50;
+        }
+        /* 系统板块 */
+        .system {
+            background-color: white;
+        }
+        .system-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            justify-content: center;
+        }
+        .system-img {
+            flex: 1 1 300px;
+            text-align: center;
+            display: none;
+        }
+        .system-text {
+            flex: 1 1 100%;
+            text-align: center;
+            /* 按钮容器：控制三个按钮间距 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        /* 软件板块：按钮容器样式，与系统板块对齐 */
+        .software-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        /* 通用按钮样式：系统/软件板块按钮风格统一 */
+        .sys-btn, .soft-btn {
+            padding: 12px 24px;
+            background-color: #3498db; /* 与英雄区蓝色匹配 */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 140px; /* 适当加宽，适配“火绒安全”文字长度 */
+        }
+        .sys-btn:hover, .soft-btn:hover {
+            background-color: #2980b9; /* hover加深蓝色，与英雄区渐变深色匹配 */
+            transform: translateY(-2px); /* 轻微上浮，增强交互感 */
+        }
+        .sys-btn:active, .soft-btn:active {
+            transform: translateY(0); /* 点击回正 */
+        }
+        /* 软件板块背景 */
+        .software {
+            background-color: #f9f9f9;
+        }
+        /* 页脚样式 */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        footer p {
+            font-size: 16px;
+        }
+        /* 响应式适配：手机端调整 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links a {
+                margin: 5px 10px;
+            }
+            section h2 {
+                font-size: 28px;
+            }
+            .nav-avatar {
+                width: 90px;
+                height: 90px;
+                border: 3px solid white;
+            }
+            .hero {
+                margin-top: -110px; /* 手机端同步调整偏移 */
+            }
+            .nav-account {
+                font-size: 12px;
+                flex-wrap: wrap;
+                justify-content: center; /* 手机端账号文本换行后居中 */
+            }
+            /* 手机端按钮调整 */
+            .sys-btn, .soft-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+                width: 120px;
+            }
+        }
+    </style>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏（头像下方已更新B站账号链接） -->
+    <nav>
+        <img src="https://tc-new.z.wiki/autoupload/f/F3OGlT5VJ-qYG1cm8LDKEDx-tWPPpcrasJnMRa0T99Gyl5f0KlZfm6UsKj-HyTuv/20251003/Kma6/2048X2048/IMG_2481.jpeg" alt="个人头像" class="nav-avatar">
+        <div class="nav-account">
+            <<<i class="fa-solid fa-tv"></</</i>
+            <span>我的B站账号：</span>
+            <a href="https://m.bilibili.com/space/3493132154964755?spm_id_from=333.1007.0.0" target="_blank">https://m.bilibili.com/space/3493132154964755?spm_id_from=333.1007.0.0</a>
+        </div>
+        <div class="logo">Cortana</div>
+        <div class="nav-links">
+            <a href="#home">首页</a>
+            <a href="#system">系统</a>
+            <a href="#software">软件</a>
+        </div>
+    </nav>
+
+    <!-- 首页英雄区 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>你好，我是Cortana</h1>
+            <p>专注于高效交互与智能服务，致力于为用户提供便捷、流畅的使用体验，助力提升日常效率。</p>
+        </div>
+    </section>
+
+    <!-- 系统板块：win10/win11/win7按钮 -->
+    <section class="system" id="system">
+        <div class="container">
+            <h2>系统</h2>
+            <div class="system-content">
+                <div class="system-img">
+                    <img src="https://tc-new.z.wiki/autoupload/f/F3OGlT5VJ-qYG1cm8LDKEDx-tWPPpcrasJnMRa0T99Gyl5f0KlZfm6UsKj-HyTuv/20251003/Kma6/2048X2048/IMG_2481.jpeg" alt="个人头像">
+                </div>
+                <div class="system-text">
+                    <!-- win10按钮 -->
+                    <button class="sys-btn" onclick="window.open('https://www.123684.com/s/tGJBjv-mDZl3', '_blank')">
+                        win10
+                    </button>
+                    <!-- win11按钮 -->
+                    <button class="sys-btn" onclick="window.open('https://www.123684.com/s/tGJBjv-d8Zl3', '_blank')">
+                        win11
+                    </button>
+                    <!-- win7按钮 -->
+                    <button class="sys-btn" onclick="window.open('https://www.123684.com/s/tGJBjv-d0Zl3', '_blank')">
+                        win7
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 软件板块：图吧工具箱 + 火绒安全按钮（纵向排列） -->
+    <section class="software" id="software">
+        <div class="container">
+            <h2>软件</h2>
+            <div class="software-content">
+                <!-- 图吧工具箱按钮 -->
+                <button class="soft-btn" onclick="window.open('https://www.tubatool.com/', '_blank')">
+                    图吧工具箱
+                </button>
+                <!-- 火绒安全按钮（新增，跳转至官网） -->
+                <button class="soft-btn" onclick="window.open('https://www.huorong.cn/', '_blank')">
+                    火绒安全
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Cortana的个人网站 | 所有权利保留</p>
+        </div>
+    </footer>
+</body>
+</html>
